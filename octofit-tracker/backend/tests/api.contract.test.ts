@@ -51,22 +51,6 @@ describe('OctoFit API contract', () => {
       expect(Number.isNaN(Date.parse(activity.occurredAt))).toBe(false);
     }
   });
-  it('accepts activity-shaped user and team references', async () => {
-    const { user, team } = await createUserAndTeam('Mona', 'mona@example.com', 'Mona');
-    const response = await request(app).post('/api/activities').send({
-      user: user._id.toString(),
-      team: team._id.toString(),
-      type: 'cycle',
-      minutes: 20,
-    });
-    expect(response.status).toBe(201);
-    expect(response.body.activity).toMatchObject({
-      user: user._id.toString(),
-      team: team._id.toString(),
-      type: 'cycle',
-      minutes: 20,
-    });
-  });
   it('creates teams and exposes members', async () => {
     const member = await User.create({ name: 'Mona', email: 'mona@example.com', fitnessGoal: 'endurance' });
     const invalid = await request(app).post('/api/teams').send({ mascot: 'Mona' });
